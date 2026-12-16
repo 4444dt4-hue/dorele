@@ -469,7 +469,7 @@ dialog .bar button{all:unset;cursor:pointer;color:#F6E8D6;padding:6px 14px;borde
 </div>
 
 <!-- ===== Darom Adom promo ===== -->
-<div class="dp-back" id="dp" role="dialog" aria-modal="true" aria-labelledby="dp-title" hidden>
+<div class="dp-back" id="dp" dir="rtl" role="dialog" aria-modal="true" aria-labelledby="dp-title" hidden>
   <div class="dp-card">
     <div class="dp-hero" role="img" aria-label="משפחה בשדה כלניות אדומות בדרום">
       <img class="dp-logo" src="img/logo.png" alt="דורל׳ה">
@@ -478,14 +478,14 @@ dialog .bar button{all:unset;cursor:pointer;color:#F6E8D6;padding:6px 14px;borde
     <div class="dp-body">
       <span class="dp-pill" id="dp-title">לקראת פסטיבל דרום אדום</span>
       <p class="dp-head">מבצע בלעדי למזמינים דרך הקישור!</p>
-      <p class="dp-txt">דירת אירוח חמימה ונעימה בשדרות, קרובה לשדות הכלניות.<br>מתאים ליחידים, זוגות ומשפחות עד 15 אנשים.</p>
+      <p class="dp-txt">דירת אירוח חמימה ונעימה בשדרות, קרובה לשדות הכלניות<br>מתאים ליחידים, זוגות ומשפחות עד 15 אנשים</p>
       <div class="dp-deal"><svg viewBox="0 0 24 24" fill="#B01626" aria-hidden="true"><path d="M12 2c1.2 2.2 3 3.1 5.2 3.1-.3 2.4.5 4.1 2.3 5.6-1.9 1.3-2.6 3.1-2.2 5.5-2.3-.1-4 .8-5.3 2.8-1.3-2-3-2.9-5.3-2.8.4-2.4-.3-4.2-2.2-5.5C6.3 9.2 7.1 7.5 6.8 5.1 9 5.1 10.8 4.2 12 2Z"/><circle cx="12" cy="11" r="3" fill="#2A1020"/></svg>לילה שני בחצי מחיר<sup class="dp-star">*</sup></div>
-      <button type="button" class="dp-cta" id="dp-go">אני רוצה את הטבת דרום אדום! ←</button>
+      <button type="button" class="dp-cta" id="dp-go">אני רוצה את הטבת דרום&nbsp;אדום!&nbsp;←</button>
       <p class="dp-fine">*באמצע שבוע</p>
     </div>
   </div>
 </div>
-<button type="button" class="dp-mini" id="dp-mini" aria-label="פתיחת מבצע דרום אדום" hidden>
+<button type="button" class="dp-mini" id="dp-mini" dir="rtl" aria-label="פתיחת מבצע דרום אדום" hidden>
   <img src="img/darom-adom-thumb.jpg" alt="">
   <span>פסטיבל דרום אדום<small>לילה שני בחצי מחיר<sup class="dp-star">*</sup></small></span>
 </button>
@@ -533,7 +533,7 @@ dialog .bar button{all:unset;cursor:pointer;color:#F6E8D6;padding:6px 14px;borde
     var lines=['שלום, אשמח להזמין את דורל׳ה, דירת האירוח בשדרות.'];
     if(nameEl.value.trim()) lines.push('שם: '+nameEl.value.trim());
     lines.push('סוג שהות: '+kind());
-    if(window.__dorPromo) lines.push('🌺 *מבקש להשתמש במבצע של דרום אדום* 🌺');lines.push('*לילה שני בחצי מחיר באמצע שבוע*');
+    if(window.__dorPromo){lines.push('🌺 *מבקש להשתמש במבצע של דרום אדום* 🌺');lines.push('*לילה שני בחצי מחיר באמצע שבוע*');}
     if(ok){lines.push('הגעה: '+fmt(a));lines.push('עזיבה: '+fmt(b));lines.push('לילות: '+nights);}
     lines.push('מספר אורחים: '+guests);
     lines.push('אשמח לאישור זמינות ומחיר. תודה!');
