@@ -507,7 +507,7 @@ dialog .bar button{all:unset;cursor:pointer;color:#F6E8D6;padding:6px 14px;borde
   function parse(v){if(!v)return null;var p=v.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
   function fmt(d){return 'יום '+days[d.getDay()]+' '+d.getDate()+'.'+(d.getMonth()+1)+'.'+d.getFullYear()}
   function addDays(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x}
-  function kind(){var a=parse(dIn.value),b=parse(dOut.value);if(!a||!b||b<=a)return 'אמצע שבוע';var sh=false,th=false;for(var d=new Date(a);d<b;d=addDays(d,1)){var w=d.getDay();if(w===5||w===6)sh=true;if(w===4)th=true;}return sh?(th?'סופ"ש':'שבת'):'אמצע שבוע'}
+  function kind(){var a=parse(dIn.value),b=parse(dOut.value);if(!a||!b||b<=a)return 'אמצע שבוע';var sh=false,th=false;for(var d=new Date(a);d<b;d=addDays(d,1)){var w=d.getDay();if(w===5||w===6)sh=true;if(w===4)th=true;}if(sh)return th?'סופ"ש':'שבת';if(a.getDay()===4)return 'סופ"ש';return 'אמצע שבוע'}
   var today=new Date();today.setHours(0,0,0,0);
   dIn.min=iso(today);
   function nextFriday(){var d=new Date(today);d.setDate(d.getDate()+((5-d.getDay()+7)%7));return d}
@@ -533,7 +533,7 @@ dialog .bar button{all:unset;cursor:pointer;color:#F6E8D6;padding:6px 14px;borde
     var lines=['שלום, אשמח להזמין את דורל׳ה, דירת האירוח בשדרות.'];
     if(nameEl.value.trim()) lines.push('שם: '+nameEl.value.trim());
     lines.push('סוג שהות: '+kind());
-    if(window.__dorPromo) lines.push('*🌺 מבקש להשתמש במבצע של דרום אדום: לילה שני בחצי מחיר באמצע שבוע 🌺*');
+    if(window.__dorPromo) lines.push('🌺 *מבקש להשתמש במבצע של דרום אדום* 🌺');lines.push('*לילה שני בחצי מחיר באמצע שבוע*');
     if(ok){lines.push('הגעה: '+fmt(a));lines.push('עזיבה: '+fmt(b));lines.push('לילות: '+nights);}
     lines.push('מספר אורחים: '+guests);
     lines.push('אשמח לאישור זמינות ומחיר. תודה!');
