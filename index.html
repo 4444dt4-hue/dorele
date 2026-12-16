@@ -99,10 +99,10 @@ a{color:inherit}
 .seg input:focus-visible+label{outline:3px solid var(--clay)}
 .fields{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1fr) 172px minmax(0,1fr) auto;gap:10px;align-items:stretch}
 .fields .seg{align-self:center}
-.field{display:grid;gap:4px;border:1px solid var(--line);border-radius:14px;padding:9px 13px;background:var(--paper)}
+.field{display:grid;gap:4px;min-width:0;border:1px solid var(--line);border-radius:14px;padding:9px 13px;background:var(--paper)}
 .field:focus-within{border-color:var(--clay)}
 .field span{font-size:.78rem;font-weight:600;color:var(--muted);letter-spacing:.04em}
-.field input{all:unset;font-family:var(--f-body);font-size:.97rem;color:var(--espresso);width:100%;min-height:26px}
+.field input{all:unset;font-family:var(--f-body);font-size:.97rem;color:var(--espresso);width:100%;min-width:0;box-sizing:border-box;min-height:26px}
 .field input::-webkit-calendar-picker-indicator{opacity:.6;cursor:pointer}
 .field.full{grid-column:1/-1}
 .guests{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -203,7 +203,7 @@ dialog .bar div{display:flex;gap:8px}
 dialog .bar button{all:unset;cursor:pointer;color:#F6E8D6;padding:6px 14px;border:1px solid rgba(246,232,214,.4);border-radius:999px;font-size:.95rem}
 
 @media (max-width:960px){
-  .fields{grid-template-columns:1fr 1fr}
+  .fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .fields .seg,.fields .wide,.fields .wide-m,.fields .btn-primary{grid-column:1/-1}
   .book .btn-primary{padding:15px 22px;font-size:1.08rem}
   .aud{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -244,7 +244,7 @@ dialog .bar button{all:unset;cursor:pointer;color:#F6E8D6;padding:6px 14px;borde
 .dp-back.open{opacity:1;pointer-events:auto}
 .dp-card{position:relative;width:min(520px,100%);max-height:calc(100dvh - 32px);overflow:auto;border-radius:24px;background:linear-gradient(180deg,#FFF0D6 0%,#FFD0A0 100%);box-shadow:0 30px 80px -20px rgba(40,14,0,.7);border:4px solid #F39A45;transform:translateY(24px) scale(.97);transition:transform .4s cubic-bezier(.2,.8,.2,1);color:#4B260E;font-family:var(--f-body)}
 .dp-back.open .dp-card{transform:none}
-.dp-hero{position:relative;height:270px;background:url(img/darom-adom.jpg) center 40%/cover;border-radius:20px 20px 0 0}
+.dp-hero{position:relative;height:240px;background:url(img/darom-adom.jpg) center 40%/cover;border-radius:20px 20px 0 0}
 .dp-hero::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(30,12,0,.45) 0%,rgba(0,0,0,0) 42%,rgba(255,240,214,0) 78%,#FFF0D6 100%)}
 .dp-x{position:absolute;top:10px;inset-inline-end:10px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,250,243,.92);color:#4B260E;font-size:24px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .dp-x:hover{background:#fff}
@@ -261,6 +261,7 @@ dialog .bar button{all:unset;cursor:pointer;color:#F6E8D6;padding:6px 14px;borde
 .dp-deal svg{width:30px;height:30px;flex:none}
 .dp-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;cursor:pointer;border-radius:999px;padding:15px 20px;font:700 1.15rem var(--f-body);color:#fff;background:linear-gradient(180deg,#F68A3C,#D4521F);box-shadow:0 10px 24px -10px rgba(180,60,10,.8)}
 .dp-cta:hover{filter:brightness(1.06)}
+.dp-star{font-size:.55em;vertical-align:super;line-height:0;margin-inline-start:1px}
 .dp-fine{margin:0;font-size:.85rem;color:#6F4A2E}
 .dp-mini{position:fixed;z-index:55;bottom:18px;inset-inline-end:18px;display:flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;border-radius:999px;border:3px solid #F39A45;background:linear-gradient(180deg,#FFF0D6,#FFD0A0);color:#4B260E;box-shadow:0 12px 30px -10px rgba(60,20,0,.6);cursor:pointer;font:700 .95rem/1.25 var(--f-body);text-align:start;transform:translateY(140%);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
 .dp-mini.show{transform:none}
@@ -268,9 +269,7 @@ dialog .bar button{all:unset;cursor:pointer;color:#F6E8D6;padding:6px 14px;borde
 .dp-mini small{display:block;font-weight:700;color:#B01626;font-size:.85rem}
 .dp-mini:hover{filter:brightness(1.04)}
 @media (max-width:640px){
-  .dp-hero{height:220px}
-  .dp-ttl b{font-size:2.7rem}
-  .dp-ttl{padding:0 60px}
+  .dp-hero{height:200px}
   .dp-mini{bottom:86px;inset-inline-end:12px}
 }
 @media (prefers-reduced-motion:reduce){.dp-back,.dp-card,.dp-mini{transition:none}}
@@ -469,21 +468,20 @@ dialog .bar button{all:unset;cursor:pointer;color:#F6E8D6;padding:6px 14px;borde
     <div class="dp-hero" role="img" aria-label="משפחה בשדה כלניות אדומות בדרום">
       <img class="dp-logo" src="img/logo.png" alt="דורל׳ה">
       <button type="button" class="dp-x" id="dp-x" aria-label="מזעור ההודעה">×</button>
-      <div class="dp-ttl"><small>דירת אירוח</small><b>בשדרות</b></div>
     </div>
     <div class="dp-body">
       <span class="dp-pill" id="dp-title">לקראת פסטיבל דרום אדום</span>
-      <p class="dp-head">הזמנה מוקדמת במחירים נוחים!</p>
+      <p class="dp-head">מבצע בלעדי למזמינים דרך הקישור!</p>
       <p class="dp-txt">דירת אירוח חמימה ונעימה בשדרות, קרובה לשדות הכלניות.<br>מתאים ליחידים, זוגות ומשפחות עד 15 אנשים.</p>
-      <div class="dp-deal"><svg viewBox="0 0 24 24" fill="#B01626" aria-hidden="true"><path d="M12 2c1.2 2.2 3 3.1 5.2 3.1-.3 2.4.5 4.1 2.3 5.6-1.9 1.3-2.6 3.1-2.2 5.5-2.3-.1-4 .8-5.3 2.8-1.3-2-3-2.9-5.3-2.8.4-2.4-.3-4.2-2.2-5.5C6.3 9.2 7.1 7.5 6.8 5.1 9 5.1 10.8 4.2 12 2Z"/><circle cx="12" cy="11" r="3" fill="#2A1020"/></svg>לילה שני בחצי מחיר*</div>
-      <button type="button" class="dp-cta" id="dp-go">לבדיקת זמינות והזמנה ←</button>
-      <p class="dp-fine">*באמצע שבוע. בוחרים תאריכים ומספר אורחים ושולחים בוואטסאפ.</p>
+      <div class="dp-deal"><svg viewBox="0 0 24 24" fill="#B01626" aria-hidden="true"><path d="M12 2c1.2 2.2 3 3.1 5.2 3.1-.3 2.4.5 4.1 2.3 5.6-1.9 1.3-2.6 3.1-2.2 5.5-2.3-.1-4 .8-5.3 2.8-1.3-2-3-2.9-5.3-2.8.4-2.4-.3-4.2-2.2-5.5C6.3 9.2 7.1 7.5 6.8 5.1 9 5.1 10.8 4.2 12 2Z"/><circle cx="12" cy="11" r="3" fill="#2A1020"/></svg>לילה שני בחצי מחיר<sup class="dp-star">*</sup></div>
+      <button type="button" class="dp-cta" id="dp-go">אני רוצה את הטבת דרום אדום! ←</button>
+      <p class="dp-fine">*באמצע שבוע</p>
     </div>
   </div>
 </div>
 <button type="button" class="dp-mini" id="dp-mini" aria-label="פתיחת מבצע דרום אדום" hidden>
   <img src="img/darom-adom-thumb.jpg" alt="">
-  <span>פסטיבל דרום אדום<small>לילה שני בחצי מחיר*</small></span>
+  <span>פסטיבל דרום אדום<small>לילה שני בחצי מחיר<sup class="dp-star">*</sup></small></span>
 </button>
 
 <dialog id="lb" aria-label="תמונה מוגדלת">
