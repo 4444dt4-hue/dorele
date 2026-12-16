@@ -97,7 +97,7 @@ a{color:inherit}
 .seg label{white-space:nowrap;text-align:center;padding:9px 6px;border-radius:999px;cursor:pointer;font-weight:500;font-size:.97rem;color:var(--muted)}
 .seg input:checked+label{background:var(--paper);color:var(--espresso);box-shadow:0 2px 8px rgba(60,30,10,.12);font-weight:600}
 .seg input:focus-visible+label{outline:3px solid var(--clay)}
-.fields{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1fr) 172px minmax(0,1fr) auto;gap:10px;align-items:stretch}
+.fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 172px minmax(0,1fr) auto;gap:10px;align-items:stretch}
 .fields .seg{align-self:center}
 .field{display:grid;gap:4px;min-width:0;border:1px solid var(--line);border-radius:14px;padding:9px 13px;background:var(--paper)}
 .field:focus-within{border-color:var(--clay)}
@@ -310,11 +310,7 @@ dialog .bar button{all:unset;cursor:pointer;color:#F6E8D6;padding:6px 14px;borde
           <p class="sub">בחרו תאריכים ומספר אורחים, ונחזור אליכם עם אישור ומחיר מדויק.</p>
         </div>
         <div class="fields">
-          <div class="seg" role="radiogroup" aria-label="סוג השהות">
-            <input type="radio" name="kind" id="k-shabbat" value="שבת" checked><label for="k-shabbat">שבת</label>
-            <input type="radio" name="kind" id="k-week" value="אמצע שבוע"><label for="k-week">אמצע שבוע</label>
-          </div>
-          <label class="field"><span id="l-in">יום שישי (הגעה)</span><input type="date" id="d-in" aria-labelledby="l-in"></label>
+          <label class="field"><span id="l-in">הגעה</span><input type="date" id="d-in" aria-labelledby="l-in"></label>
           <label class="field"><span>עזיבה</span><input type="date" id="d-out"></label>
           <div class="field wide">
             <div class="guests">
@@ -501,15 +497,16 @@ dialog .bar button{all:unset;cursor:pointer;color:#F6E8D6;padding:6px 14px;borde
   function parse(v){if(!v)return null;var p=v.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
   function fmt(d){return 'יום '+days[d.getDay()]+' '+d.getDate()+'.'+(d.getMonth()+1)+'.'+d.getFullYear()}
   function addDays(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x}
-  function kind(){return document.querySelector('input[name=kind]:checked').value}
+  function kind(){var a=parse(dIn.value),b=parse(dOut.value);if(!a||!b||b<=a)return 'אמצע שבוע';for(var d=new Date(a);d<b;d=addDays(d,1)){if(d.getDay()===5||d.getDay()===6)return 'שבת';}return 'אמצע שבוע'}
   var today=new Date();today.setHours(0,0,0,0);
   dIn.min=iso(today);
   function nextFriday(){var d=new Date(today);d.setDate(d.getDate()+((5-d.getDay()+7)%7));return d}
-  function applyKind(){
-    if(kind()==='שבת'){lIn.textContent='יום שישי (הגעה)';var f=nextFriday();dIn.value=iso(f);dOut.value=iso(addDays(f,1));}
-    else{lIn.textContent='הגעה';var a=addDays(today,1);if(a.getDay()>=4)a=addDays(a,7-a.getDay());dIn.value=iso(a);dOut.value=iso(addDays(a,2));}
+  function applyKind(week){
+    if(!week){var f=nextFriday();dIn.value=iso(f);dOut.value=iso(addDays(f,1));}
+    else{var a=addDays(today,1);if(a.getDay()>=4)a=addDays(a,7-a.getDay());dIn.value=iso(a);dOut.value=iso(addDays(a,2));}
     update();
   }
+  window.__dorSetWeek=function(){applyKind(true)};
   function update(){
     gVal.textContent=guests;
     $('g-plus').disabled=guests>=MAX; $('g-minus').disabled=guests<=MIN;
@@ -521,7 +518,6 @@ dialog .bar button{all:unset;cursor:pointer;color:#F6E8D6;padding:6px 14px;borde
     var nights=ok?Math.round((b-a)/86400000):0;
     if(ok){
       msg=kind()+' · '+nights+(nights===1?' לילה':' לילות')+' · '+guests+' אורחים';
-      if(kind()==='שבת'&&a.getDay()!==5) msg+=' · שימו לב: ההגעה אינה ביום שישי';
     }
     sum.textContent=msg; sum.classList.toggle('err',!ok);
     var lines=['שלום, אשמח להזמין את דורל׳ה, דירת האירוח בשדרות.'];
@@ -534,11 +530,10 @@ dialog .bar button{all:unset;cursor:pointer;color:#F6E8D6;padding:6px 14px;borde
     send.href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(lines.join('\n'));
     send.setAttribute('aria-disabled',ok?'false':'true');
   }
-  document.querySelectorAll('input[name=kind]').forEach(function(r){r.addEventListener('change',applyKind)});
   $('g-plus').onclick=function(){if(guests<MAX){guests++;update()}};
   $('g-minus').onclick=function(){if(guests>MIN){guests--;update()}};
   [dIn,dOut,nameEl].forEach(function(el){el.addEventListener('input',function(){
-    if(el===dIn&&kind()==='שבת'){var a=parse(dIn.value);if(a)dOut.value=iso(addDays(a,1));}
+    if(el===dIn){var a=parse(dIn.value),b=parse(dOut.value);if(a&&(!b||b<=a))dOut.value=iso(addDays(a,1));}
     update();})});
   send.addEventListener('click',function(e){if(send.getAttribute('aria-disabled')==='true'){e.preventDefault();dIn.focus();}});
   $('book').addEventListener('submit',function(e){e.preventDefault()});
@@ -590,9 +585,7 @@ dialog .bar button{all:unset;cursor:pointer;color:#F6E8D6;padding:6px 14px;borde
   document.getElementById('dp-go').addEventListener('click',function(){
     window.__dorPromo=true;
     close(true);
-    var wk=document.getElementById('k-week');
-    if(wk){ if(!wk.checked){wk.checked=true;wk.dispatchEvent(new Event('change',{bubbles:true}));}
-            else {document.getElementById('name').dispatchEvent(new Event('input',{bubbles:true}));} }
+    if(window.__dorSetWeek) window.__dorSetWeek();
     var b=document.getElementById('book');
     if(b){b.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(function(){var d=document.getElementById('d-in');if(d)d.focus({preventScroll:true})},700);}
     if(window.gtag) gtag('event','promo_click',{promo:'darom_adom'});
