@@ -281,6 +281,43 @@ dialog .bar button{all:unset;cursor:pointer;color:#F6E8D6;padding:6px 14px;borde
   .dp-mini{bottom:86px;inset-inline-end:12px}
 }
 @media (prefers-reduced-motion:reduce){.dp-back,.dp-card,.dp-mini{transition:none}}
+
+/* reviews */
+.rv-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:30px}
+.rv-top .sec-head{margin-bottom:0}
+.rv-score{display:flex;align-items:center;gap:14px}
+.rv-score b{font-family:var(--f-display);font-weight:400;font-size:3rem;line-height:1;color:var(--clay);font-variant-numeric:tabular-nums}
+.rv-score div{display:grid;gap:2px}
+.rv-score span{color:var(--muted);font-size:.95rem}
+.rv-stars{color:var(--clay);letter-spacing:.12em;font-size:1.15rem;line-height:1}
+.rv-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.rv{padding:22px;border-radius:var(--r);background:var(--paper);border:1px solid var(--line);display:grid;gap:10px;align-content:start}
+.rv-text{white-space:pre-line;overflow-wrap:anywhere}
+.rv-by{color:var(--muted);font-size:.92rem}
+.rv-by b{color:var(--espresso);font-weight:600}
+.rv-reply{border-inline-start:3px solid var(--line);padding-inline-start:12px;font-size:.93rem;color:var(--muted);white-space:pre-line;overflow-wrap:anywhere}
+.rv-reply b{display:block;color:var(--espresso);font-size:.85rem;font-weight:600}
+.rv-empty{padding:22px;border:1px dashed var(--line);border-radius:var(--r);color:var(--muted)}
+.rv-form{margin-top:22px;padding:26px;border-radius:var(--r);background:var(--paper);border:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;position:relative}
+.rv-form h3{grid-column:1/-1;font-family:var(--f-display);font-weight:400;font-size:1.8rem;line-height:1.1}
+.rv-form .sub{grid-column:1/-1;color:var(--muted);margin-top:-4px}
+.rv-pick{border:1px solid var(--line);border-radius:14px;padding:6px 13px 4px;margin:0;min-width:0;background:var(--paper)}
+.rv-pick legend{font-size:.78rem;font-weight:600;color:var(--muted);letter-spacing:.04em;padding:0 4px}
+.rv-pick .row{display:flex;gap:2px}
+.rv-pick input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.rv-pick label{font-size:1.9rem;line-height:1;color:var(--line);cursor:pointer;min-width:44px;min-height:44px;display:grid;place-items:center;border-radius:10px;transition:color .15s,transform .15s}
+.rv-pick label.on{color:var(--clay)}
+.rv-pick label:hover{transform:scale(1.12)}
+.rv-pick input:focus-visible+label{outline:3px solid var(--clay);outline-offset:0}
+.field textarea{all:unset;font-family:var(--f-body);font-size:.97rem;color:var(--espresso);width:100%;min-width:0;box-sizing:border-box;min-height:110px;white-space:pre-wrap;overflow-wrap:anywhere}
+.rv-hp{position:absolute;inset-inline-start:-9999px;width:1px;height:1px;overflow:hidden}
+.rv-foot{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
+.rv-foot .fine{color:var(--muted);font-size:.88rem;flex:1 1 260px}
+.rv-foot .btn[disabled]{opacity:.6;cursor:wait}
+.rv-status{grid-column:1/-1;min-height:1.4em;font-weight:600;color:var(--olive)}
+.rv-status.err{color:var(--clay-deep)}
+@media (max-width:960px){.rv-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.rv-list,.rv-form{grid-template-columns:1fr}.rv-form{padding:20px}}
 </style>
 
 <div class="site">
@@ -406,6 +443,47 @@ dialog .bar button{all:unset;cursor:pointer;color:#F6E8D6;padding:6px 14px;borde
         <div><h3>אנשי עבודה וצוותים</h3><p>לינה שקטה ומסודרת לעובדים ולצוותים באזור, עם Wi-Fi מהיר ומטבח מאובזר.</p></div>
       </div>
     </div>
+  </div>
+
+  <div class="wrap">
+    <section id="reviews">
+      <div class="rv-top">
+        <div class="sec-head">
+          <span class="label">ביקורות אורחים</span>
+          <h2>מה אומרים האורחים</h2>
+          <p>ביקורות של אורחים שהתארחו בדורל׳ה, כמו שהם כתבו אותן.</p>
+        </div>
+        <div class="rv-score" id="rv-score" hidden>
+          <b id="rv-avg"></b>
+          <div><span class="rv-stars" id="rv-avg-stars" role="img"></span><span id="rv-count"></span></div>
+        </div>
+      </div>
+      <div class="rv-list" id="rv-list" aria-live="polite"></div>
+      <p class="rv-empty" id="rv-empty" hidden>עוד אין ביקורות באתר. התארחתם אצלנו? נשמח שתהיו הראשונים לכתוב.</p>
+
+      <form class="rv-form" id="rv-form" novalidate>
+        <h3>התארחתם בדורל׳ה? ספרו לנו</h3>
+        <p class="sub">כמה מילים ודירוג בכוכבים עוזרים למשפחות הבאות לבחור.</p>
+        <fieldset class="rv-pick" id="rv-pick">
+          <legend>דירוג</legend>
+          <div class="row">
+            <input type="radio" name="rv-stars" id="rv-s1" value="1"><label for="rv-s1" title="1 מתוך 5">★<span class="rv-hp">כוכב אחד</span></label>
+            <input type="radio" name="rv-stars" id="rv-s2" value="2"><label for="rv-s2" title="2 מתוך 5">★<span class="rv-hp">2 כוכבים</span></label>
+            <input type="radio" name="rv-stars" id="rv-s3" value="3"><label for="rv-s3" title="3 מתוך 5">★<span class="rv-hp">3 כוכבים</span></label>
+            <input type="radio" name="rv-stars" id="rv-s4" value="4"><label for="rv-s4" title="4 מתוך 5">★<span class="rv-hp">4 כוכבים</span></label>
+            <input type="radio" name="rv-stars" id="rv-s5" value="5"><label for="rv-s5" title="5 מתוך 5">★<span class="rv-hp">5 כוכבים</span></label>
+          </div>
+        </fieldset>
+        <label class="field"><span>שם</span><input type="text" id="rv-name" maxlength="40" placeholder="איך להציג אתכם? למשל: משפחת כהן" autocomplete="name"></label>
+        <label class="field full"><span>הביקורת שלכם</span><textarea id="rv-text" maxlength="1000" placeholder="מה אהבתם? מה כדאי לאורחים הבאים לדעת?"></textarea></label>
+        <label class="rv-hp" aria-hidden="true">אתר<input type="text" id="rv-web" tabindex="-1" autocomplete="off"></label>
+        <div class="rv-foot">
+          <button class="btn btn-primary" type="submit" id="rv-send">שליחת ביקורת</button>
+          <p class="fine">הביקורת תופיע באתר אחרי שנאשר אותה. אנחנו לא משנים את המילים או את הדירוג שלכם.</p>
+        </div>
+        <p class="rv-status" id="rv-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
   </div>
 
   <div class="wrap">
@@ -605,6 +683,77 @@ dialog .bar button{all:unset;cursor:pointer;color:#F6E8D6;padding:6px 14px;borde
   var seen=false; try{seen=sessionStorage.getItem(KEY)==='1'}catch(e){}
   if(seen){mini.hidden=false;requestAnimationFrame(function(){mini.classList.add('show')});}
   else setTimeout(open,700);
+})();
+</script>
+
+<script>window.DOR_REVIEWS_API='https://script.google.com/macros/s/AKfycbxH8czRS-vcvOwvIUtIvSrQNSld2q0q4AhXOdZi-dkKmV70TaNHjtpUNZqOWBvOeSIRQw/exec';</script>
+<script>
+// Guest reviews: approved reviews come from the owner's Google Sheet (Apps Script web app). New reviews are saved there as pending until he approves them.
+(function(){
+  var API=window.DOR_REVIEWS_API||'';
+  var $=function(id){return document.getElementById(id)};
+  var list=$('rv-list'), empty=$('rv-empty'), form=$('rv-form'), st=$('rv-status'), btn=$('rv-send');
+  if(!list||!form) return;
+  var radios=[].slice.call(form.querySelectorAll('input[name="rv-stars"]'));
+  var labels=radios.map(function(r){return form.querySelector('label[for="'+r.id+'"]')});
+  var months=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=String(text);return e}
+  function starText(n){n=Math.max(0,Math.min(5,Math.round(n)));return '★★★★★'.slice(0,n)+'☆☆☆☆☆'.slice(0,5-n)}
+  function monthText(v){var m=/^(\d{4})-(\d{2})/.exec(v||'');return m?months[+m[2]-1]+' '+m[1]:''}
+
+  function render(data){
+    var rs=(data&&data.reviews)||[];
+    rs=rs.filter(function(r){var n=+r.stars;return r&&n>=1&&n<=5&&String(r.text||'').trim()});
+    list.textContent='';
+    if(!rs.length){empty.hidden=false;$('rv-score').hidden=true;return}
+    empty.hidden=true;
+    var total=rs.reduce(function(s,r){return s+(+r.stars)},0), avg=total/rs.length;
+    $('rv-avg').textContent=avg.toFixed(1);
+    var as=$('rv-avg-stars');as.textContent=starText(avg);as.setAttribute('aria-label','ממוצע '+avg.toFixed(1)+' מתוך 5 כוכבים');
+    $('rv-count').textContent=rs.length===1?'ביקורת אחת':rs.length+' ביקורות';
+    $('rv-score').hidden=false;
+    rs.forEach(function(r){
+      var n=Math.round(+r.stars), c=el('article','rv');
+      var s=el('div','rv-stars',starText(n));s.setAttribute('role','img');s.setAttribute('aria-label',n+' מתוך 5 כוכבים');
+      c.appendChild(s);
+      c.appendChild(el('p','rv-text',r.text));
+      var by=el('p','rv-by');by.appendChild(el('b',null,r.name||'אורח/ת'));
+      var when=monthText(r.date);if(when)by.appendChild(document.createTextNode(' · '+when));
+      c.appendChild(by);
+      if(r.reply&&String(r.reply).trim()){var rp=el('div','rv-reply');rp.appendChild(el('b',null,'תגובת המארחים'));rp.appendChild(document.createTextNode(r.reply));c.appendChild(rp)}
+      list.appendChild(c);
+    });
+  }
+
+  if(window.DOR_REVIEWS_SAMPLE) render(window.DOR_REVIEWS_SAMPLE);
+  else if(API) fetch(API).then(function(r){return r.json()}).then(render).catch(function(){render(null)});
+  else render(null);
+
+  var picked=0;
+  function paint(n){labels.forEach(function(l,i){l.classList.toggle('on',i<n)})}
+  radios.forEach(function(r,i){
+    r.addEventListener('change',function(){picked=+r.value;paint(picked)});
+    labels[i].addEventListener('mouseenter',function(){paint(i+1)});
+    labels[i].addEventListener('mouseleave',function(){paint(picked)});
+  });
+
+  function say(msg,err){st.textContent=msg;st.classList.toggle('err',!!err)}
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=$('rv-name').value.trim(), text=$('rv-text').value.trim();
+    if(!picked){say('בחרו דירוג בכוכבים',true);radios[4].focus();return}
+    if(name.length<2){say('כתבו שם, אפשר גם שם פרטי בלבד',true);$('rv-name').focus();return}
+    if(text.length<5){say('כתבו כמה מילים על השהות',true);$('rv-text').focus();return}
+    if(!API){say('השליחה עוד לא פעילה בתצוגה הזו',true);return}
+    btn.disabled=true;say('שולחים...');
+    var body=new URLSearchParams();
+    body.set('name',name);body.set('stars',String(picked));body.set('text',text);body.set('website',$('rv-web').value);
+    fetch(API,{method:'POST',mode:'no-cors',body:body}).then(function(){
+      form.reset();picked=0;paint(0);
+      say('תודה! הביקורת התקבלה ותופיע באתר אחרי שנאשר אותה.');
+    },function(){say('השליחה לא הצליחה. נסו שוב בעוד רגע.',true)}).then(function(){btn.disabled=false});
+  });
 })();
 </script>
 
